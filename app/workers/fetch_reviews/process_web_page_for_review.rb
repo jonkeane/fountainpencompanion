@@ -7,6 +7,8 @@ class FetchReviews
     sidekiq_options queue: "reviews"
 
     def perform(page_id)
+      return unless Rails.application.config.openai_enabled
+
       web_page_for_review = WebPageForReview.find(page_id)
       ReviewFinder.new(web_page_for_review).perform
       web_page_for_review.update!(state: "processed")

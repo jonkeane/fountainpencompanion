@@ -2,6 +2,15 @@ class SchedulePenAndInkSuggestion
   include Sidekiq::Worker
 
   def perform(user_id, suggestion_id, extra_user_input = nil, hidden_input = nil)
+    unless Rails.application.config.openai_enabled
+      Rails.cache.write(
+        suggestion_id,
+        { message: "AI suggestions are currently disabled." },
+        expires_in: 1.hour
+      )
+      return
+    end
+
     user = User.find(user_id)
     extra_user_input = nil unless extra_user_input_allowed?(user)
     Rails.cache.write(

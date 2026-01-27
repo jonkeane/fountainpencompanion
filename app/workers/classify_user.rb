@@ -2,6 +2,8 @@ class ClassifyUser
   include Sidekiq::Worker
 
   def perform(user_id)
+    return unless Rails.application.config.openai_enabled
+
     self.user = User.find_by(id: user_id)
     classify!
   end

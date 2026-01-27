@@ -35,5 +35,10 @@ module Fountainpencompanion
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # OpenAI/AI agent features
+    # Set OPENAI_ENABLED=false to disable all AI agent features
+    # By default, it's enabled if an OpenAI token is configured
+    config.openai_enabled = ENV.fetch("OPENAI_ENABLED", nil) != "false"
   end
 end

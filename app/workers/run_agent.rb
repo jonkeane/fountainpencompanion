@@ -6,6 +6,8 @@ class RunAgent
   sidekiq_options queue: "agents"
 
   def perform(klass, *)
+    return unless Rails.application.config.openai_enabled
+
     klass.constantize.new(*).perform
   end
 end
